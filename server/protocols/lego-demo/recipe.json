@@ -1,0 +1,63 @@
+{
+  "usable": true,
+  "uncertainty": "Assistant visual review of the demonstration, not an automatically validated model output. Orange spans the green/red area in projection; hidden stud engagement is not verified.",
+  "parts": [
+    {
+      "id": "base",
+      "finalCandidate": 1,
+      "description": "Yellow rectangular base brick",
+      "role": "Initial foundation"
+    },
+    {
+      "id": "first",
+      "finalCandidate": 2,
+      "description": "Green square brick",
+      "role": "First addition on one end of the base"
+    },
+    {
+      "id": "second",
+      "finalCandidate": 0,
+      "description": "Red rectangular brick",
+      "role": "Second addition alongside green on the base"
+    },
+    {
+      "id": "third",
+      "finalCandidate": 3,
+      "description": "Orange square brick",
+      "role": "Final top addition over the green/red region"
+    }
+  ],
+  "initialParts": [
+    "base"
+  ],
+  "steps": [
+    {
+      "targetId": "first",
+      "receiverIds": [
+        "base"
+      ],
+      "beforeView": 5,
+      "afterView": 7,
+      "instruction": "Pick up the green brick and place it on one end of the yellow base, matching the demonstration."
+    },
+    {
+      "targetId": "second",
+      "receiverIds": [
+        "base"
+      ],
+      "beforeView": 7,
+      "afterView": 9,
+      "instruction": "Pick up the red brick and place it on the yellow base alongside the green brick, matching the reference."
+    },
+    {
+      "targetId": "third",
+      "receiverIds": [
+        "first",
+        "second"
+      ],
+      "beforeView": 9,
+      "afterView": 12,
+      "instruction": "Pick up the orange brick and place it across the top green/red region as shown in the final reference. Check alignment yourself."
+    }
+  ]
+}

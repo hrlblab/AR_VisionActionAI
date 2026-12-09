@@ -1,0 +1,255 @@
+{
+  "schema": "camera-recipe-v1",
+  "mode": "assemble",
+  "files": {
+    "reference.jpg": "dc678c668683d5a154500d5efb8f189fd635ef9d1161f9753a3980ff20a9fd08",
+    "reference.npz": "0f4f9a13ac22410263f1de7c70706c0df2c19a73ffec90bf4aa11d0b46925db5",
+    "recipe.json": "978bef5bdf9e39c77f270b145a1dabb658f3d896194b8312c7f953bbd0f287fb",
+    "user-review.json": "86dfadc229a36b30f5f192a4bd59ff666662c0055a31e9483ace295375521861",
+    "step-0-before.jpg": "fa7155f3d4da2f7aeea3d15e6a4d60ba2ad8bac3b1536983cd2bc425427ad5c4",
+    "step-0-before.npz": "91d20a119a5a4bce76d85909ab796a21228d3e140873248f65ed1a5cdb921ffa",
+    "step-0-selection.json": "a05fa2c5388fd709d1f2d010ffb4dd993a75e0629002b6e75a253ba65e2daceb",
+    "rotation-plan.json": "6e44860a277a8f613a281e0adc628199a36bec2c264ed75e4f4e60f6fb41c71e",
+    "multiplane-review.json": "7e32f1b943c2929569a1706537799fbabfe2b3a7344da6394b2abf0e4a801981",
+    "surface-candidates.json": "007cc8e5b4eb42a4e8e58f80be6600e7d1bb3e73264776add71659831cf1b1c2",
+    "second-before.jpg": "8deedd96ca70ef15fe436541e3f0cb7fa7fcf7a2f69964ffb65006fcbce75afa",
+    "second-before.npz": "d9f1a48404f793f278a27d927a9c6fd8f8ed5f3c0e8676977f044f5e204744b3",
+    "second-surface.json": "85944440ec947b587ccee09431617e52482d4ac2363c032fee7a4f4bc22bf36c",
+    "third-before.jpg": "ce806af772cb670a06bb72244dfd8972a342b7c1d80e2040f5a547c10c860655",
+    "third-before.npz": "b742f75941296b805d09e92fd1468b1edac2f95a477c5bcbfe6cb813370da07a",
+    "third-surface.json": "06ea9294b68fbe0814fcd2b8e3a37948b07931050b216bddeeba1999ae00ad18"
+  },
+  "sourceVideoSha256": "f7dc4ba7c01fc0207dbca4c206b88671d687b5e126e86167b1240dca344a582e",
+  "reviewSource": "assistant_visual_review",
+  "reviewInputSha256": "f9ef4ba98161a5d305b1cea16ad6be0d4f796147346e8aaaa94c67dc8e5ddcc8",
+  "modelSummaryAccepted": false,
+  "requiresUserReview": true,
+  "instructions": [
+    "Pick up the green brick and place it on one end of the yellow base, matching the demonstration.",
+    "Pick up the red brick and place it on the yellow base alongside the green brick, matching the reference.",
+    "Pick up the orange brick and place it across the top green/red region as shown in the final reference. Check alignment yourself."
+  ],
+  "scope": "Assistant-reviewed demonstration geometry. Independent current receiving-plane fits; contact rings plus full part footprint including overhang. Not metric 3D pose, automatic protocol reconstruction, or physical completion.",
+  "placementSurfaces": {
+    "first": {
+      "image": "step-0-before.jpg",
+      "masks": "step-0-before.npz",
+      "evidence": "step-0-selection.json",
+      "cell": {
+        "id": 0,
+        "valid": true,
+        "reason": "image_space_contact_cell",
+        "studIds": [
+          0,
+          1,
+          10,
+          11
+        ],
+        "centers": [
+          [
+            97.10677337646484,
+            299.7937316894531
+          ],
+          [
+            129.88327026367188,
+            299.83111572265625
+          ],
+          [
+            128.88487243652344,
+            331.4883117675781
+          ],
+          [
+            95.52316284179688,
+            331.7503662109375
+          ]
+        ],
+        "polygon": [
+          [
+            81.4063720703125,
+            284.13458251953125
+          ],
+          [
+            146.39353942871094,
+            284.49371337890625
+          ],
+          [
+            144.96560668945312,
+            347.52679443359375
+          ],
+          [
+            77.63658905029297,
+            348.3663330078125
+          ]
+        ],
+        "calibrated": false,
+        "physicalCompletion": false,
+        "center": [
+          112.84952545166016,
+          315.71588134765625
+        ],
+        "latticeResidual": 0.010377388447523117
+      },
+      "receiverInstances": {
+        "base": 2
+      },
+      "approval": "user-review.json"
+    },
+    "second": {
+      "image": "second-before.jpg",
+      "masks": "second-before.npz",
+      "evidence": "second-surface.json",
+      "cell": {
+        "id": 0,
+        "valid": true,
+        "reason": "image_space_contact_cell",
+        "studIds": [
+          9,
+          12,
+          14,
+          18
+        ],
+        "centers": [
+          [
+            231.94158935546875,
+            371.0295715332031
+          ],
+          [
+            198.22579956054688,
+            384.2958984375
+          ],
+          [
+            246.4757537841797,
+            396.534423828125
+          ],
+          [
+            210.97691345214844,
+            410.9917297363281
+          ]
+        ],
+        "polygon": [
+          [
+            272.201904296875,
+            403.059814453125
+          ],
+          [
+            199.26402282714844,
+            433.3184509277344
+          ],
+          [
+            175.5718231201172,
+            378.54974365234375
+          ],
+          [
+            241.3599090576172,
+            353.0766906738281
+          ]
+        ],
+        "calibrated": false,
+        "physicalCompletion": false,
+        "center": [
+          221.90501403808594,
+          390.712890625
+        ],
+        "latticeResidual": 0.03652159869670868,
+        "owners": [
+          5,
+          5,
+          5,
+          5
+        ]
+      },
+      "receiverInstances": {
+        "base": 5
+      }
+    },
+    "third": {
+      "image": "third-before.jpg",
+      "masks": "third-before.npz",
+      "evidence": "third-surface.json",
+      "cell": {
+        "id": 1,
+        "valid": true,
+        "reason": "image_space_contact_cell",
+        "studIds": [
+          8,
+          10,
+          14,
+          15
+        ],
+        "centers": [
+          [
+            185.34268188476562,
+            340.8304443359375
+          ],
+          [
+            144.56600952148438,
+            353.5198974609375
+          ],
+          [
+            196.35426330566406,
+            370.5345458984375
+          ],
+          [
+            153.24774169921875,
+            384.5138854980469
+          ]
+        ],
+        "polygon": [
+          [
+            223.99351501464844,
+            379.6152038574219
+          ],
+          [
+            135.22592163085938,
+            409.0428466796875
+          ],
+          [
+            120.27311706542969,
+            345.53863525390625
+          ],
+          [
+            199.69403076171875,
+            321.2972412109375
+          ]
+        ],
+        "calibrated": false,
+        "physicalCompletion": false,
+        "center": [
+          169.87767028808594,
+          362.3497009277344
+        ],
+        "latticeResidual": 0.04203188046813011,
+        "owners": [
+          3,
+          1,
+          3,
+          1
+        ]
+      },
+      "receiverInstances": {
+        "first": 1,
+        "second": 3
+      }
+    }
+  },
+  "surfaceProvenance": {
+    "method": "model-selected visible pre-placement studs; model audit retained; explicit human approval may resolve conflict",
+    "sourceProtocolSha256": "0ee4e0362e07b6af807ef05bde0d332bfa518d920003c4fed887d9024cf66d63",
+    "jobsSha256": "5915b53cc9f275cb07e779f0cb127da28ed208396f199811b92321f1c19b9f11",
+    "independentAuditModel": false,
+    "physicalEngagementVerified": false,
+    "humanReviewedTargets": [
+      "first"
+    ],
+    "missingStages": [
+      1,
+      2
+    ]
+  },
+  "rotationPlan": "rotation-plan.json",
+  "planeProgram": {
+    "schema": "independent-receiving-planes-v1",
+    "review": "multiplane-review.json",
+    "candidates": "surface-candidates.json"
+  }
+}

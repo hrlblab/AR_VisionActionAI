@@ -1,0 +1,8 @@
+# Dedicated .venv-sam3 only. Install CUDA wheels with setup_sam3.ps1 first.
+torch==2.10.0
+torchvision==0.25.0
+transformers==5.18.0
+numpy==2.4.6
+Pillow==12.3.0
+# Contact-cell experiment: masked rim detection and diagnostic overlays.
+opencv-python-headless==4.11.0.86

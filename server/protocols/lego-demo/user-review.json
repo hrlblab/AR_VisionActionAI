@@ -1,0 +1,14 @@
+{
+  "schema": "surface-target-review-v1",
+  "jobsSha256": "5915b53cc9f275cb07e779f0cb127da28ed208396f199811b92321f1c19b9f11",
+  "reviewSource": "explicit_user_chat_confirmation",
+  "reviewedDate": "2026-11-29",
+  "confirmation": "User confirmed the displayed four-stud region at the left end of the yellow base for the first green brick. This confirms the semantic target only, not physical engagement or future localization.",
+  "jobs": [
+    {
+      "targetId": "first",
+      "cellId": 0,
+      "decision": "approve"
+    }
+  ]
+}

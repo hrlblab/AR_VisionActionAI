@@ -1,0 +1,76 @@
+{
+  "schema": "reviewed-multiplane-program-v1",
+  "candidatesSha256": "007cc8e5b4eb42a4e8e58f80be6600e7d1bb3e73264776add71659831cf1b1c2",
+  "reviewer": "assistant_visual_review",
+  "orientationPolicy": "object_relative",
+  "fixedParts": [],
+  "scope": "Visual interpretation of the existing demonstration and measured candidate galleries. Not user approval, automatic reconstruction accuracy, depth measurement, or hidden-joint verification. Height is an abstract common brick layer.",
+  "boxes": {
+    "base": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        4,
+        2,
+        1
+      ]
+    ],
+    "first": [
+      [
+        0,
+        0,
+        1
+      ],
+      [
+        2,
+        2,
+        2
+      ]
+    ],
+    "second": [
+      [
+        2,
+        0,
+        1
+      ],
+      [
+        5,
+        2,
+        2
+      ]
+    ],
+    "third": [
+      [
+        1,
+        0,
+        2
+      ],
+      [
+        3,
+        2,
+        3
+      ]
+    ]
+  },
+  "surfaces": [
+    {
+      "targetId": "second",
+      "frame": 576,
+      "cellId": 0,
+      "goalView": 9,
+      "decision": "approve_visual_proposal",
+      "evidence": "Four exposed foundation studs beside the installed first part. The demonstrated second part has six top studs and overhangs the outer end; its contact patch is not its complete footprint."
+    },
+    {
+      "targetId": "third",
+      "frame": 698,
+      "cellId": 1,
+      "goalView": 12,
+      "decision": "approve_visual_proposal",
+      "evidence": "The candidate uses the neighboring two studs on each of the two installed upper receivers. The final view retains the outer first-part column and two outer second-part columns, consistent with this bridge."
+    }
+  ]
+}

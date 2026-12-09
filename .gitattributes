@@ -1,0 +1,15 @@
+* text=auto
+*.cs text eol=lf
+*.py text eol=lf
+*.json text eol=lf
+*.md text eol=lf
+*.ps1 text eol=crlf
+*.unity text eol=lf
+*.asset text eol=lf
+*.meta text eol=lf
+*.mp4 binary
+*.jpg binary
+*.png binary
+*.npz binary
+# Protocol checksums bind exact bytes. Disable checkout newline conversion.
+server/protocols/** -text

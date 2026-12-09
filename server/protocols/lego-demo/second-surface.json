@@ -1,0 +1,69 @@
+{
+  "schema": "reviewed-surface-evidence-v1",
+  "review": "multiplane-review.json",
+  "candidates": "surface-candidates.json",
+  "targetId": "second",
+  "frame": 576,
+  "cell": {
+    "id": 0,
+    "valid": true,
+    "reason": "image_space_contact_cell",
+    "studIds": [
+      9,
+      12,
+      14,
+      18
+    ],
+    "centers": [
+      [
+        231.94158935546875,
+        371.0295715332031
+      ],
+      [
+        198.22579956054688,
+        384.2958984375
+      ],
+      [
+        246.4757537841797,
+        396.534423828125
+      ],
+      [
+        210.97691345214844,
+        410.9917297363281
+      ]
+    ],
+    "polygon": [
+      [
+        272.201904296875,
+        403.059814453125
+      ],
+      [
+        199.26402282714844,
+        433.3184509277344
+      ],
+      [
+        175.5718231201172,
+        378.54974365234375
+      ],
+      [
+        241.3599090576172,
+        353.0766906738281
+      ]
+    ],
+    "calibrated": false,
+    "physicalCompletion": false,
+    "center": [
+      221.90501403808594,
+      390.712890625
+    ],
+    "latticeResidual": 0.03652159869670868,
+    "owners": [
+      5,
+      5,
+      5,
+      5
+    ]
+  },
+  "reviewer": "assistant_visual_review",
+  "physicalCompletion": false
+}
