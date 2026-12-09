@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 101}
   - component: {fileID: 102}
   m_Layer: 0
-  m_Name: LEGO Online Camera
+  m_Name: AR_VisionActionAI Online Camera
   m_TagString: Untagged
   m_IsActive: 1
 --- !u!4 &101

@@ -2,13 +2,13 @@
   "protocols": [
     {
       "key": "test-assemble",
-      "label": "LEGO demo / assembly / independent receiving planes",
+      "label": "AR_VisionActionAI / assembly / independent receiving planes",
       "path": "protocols/lego-demo",
       "mode": "assemble"
     },
     {
       "key": "test-remove",
-      "label": "LEGO demo / reverse removal / reviewed recipe",
+      "label": "AR_VisionActionAI / reverse removal / reviewed recipe",
       "path": "protocols/lego-demo",
       "mode": "remove"
     }

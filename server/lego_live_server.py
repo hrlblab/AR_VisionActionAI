@@ -43,7 +43,7 @@ def create_app(protocol=None, segment=None, journal=None, shared_lock=None, ttl_
         async with httpx.AsyncClient(timeout=10, trust_env=False) as client:
             app.state.sam_client = client
             yield
-    app = FastAPI(title='Online LEGO geometry experiment', lifespan=lifespan)
+    app = FastAPI(title='AR_VisionActionAI Online Geometry', lifespan=lifespan)
     app.state.protocol = protocol
     app.state.diagnostics = dict(frameCount=0,visibleCount=0,reasons={},last=None,recent=[])
     @app.get('/diagnostics')

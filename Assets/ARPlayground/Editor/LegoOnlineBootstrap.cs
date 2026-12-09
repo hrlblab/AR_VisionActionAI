@@ -33,7 +33,7 @@ namespace ARStarter.Playground.Editor
             EditorApplication.update+=PollCameraCheck;
         }
 
-        [MenuItem("AR Playground/LEGO Online/Test Live Camera Chain")]
+        [MenuItem("AR_VisionActionAI/Online Camera/Test Live Camera Chain")]
         public static void TestLiveCamera()
         {
             if (UnityEngine.SceneManagement.SceneManager.GetActiveScene().path != ScenePath)
@@ -76,11 +76,11 @@ namespace ARStarter.Playground.Editor
             {
                 SessionState.SetBool("LegoOnlineCameraCheck",false);
                 EditorApplication.update-=PollCameraCheck;
-                Debug.Log("LEGO CAMERA CHECK: "+cameraCheck.observedFrames+" replies / "+cameraCheck.presentedFrames+" presented cues. Guidance remains under user control.");
+                Debug.Log("AR_VisionActionAI CAMERA CHECK: "+cameraCheck.observedFrames+" replies / "+cameraCheck.presentedFrames+" presented cues. Guidance remains under user control.");
             }
         }
         public const string ScenePath = "Assets/ARPlayground/Scenes/LegoOnlineCamera.unity";
-        [MenuItem("AR Playground/LEGO Online/Open Camera Scene")]
+        [MenuItem("AR_VisionActionAI/Online Camera/Open Camera Scene")]
         public static void Open()
         {
             if (EditorApplication.isPlaying) { Debug.LogWarning("Exit Play mode before switching scenes."); return; }
@@ -88,7 +88,7 @@ namespace ARStarter.Playground.Editor
             EditorSceneManager.OpenScene(ScenePath);
         }
 
-        [MenuItem("AR Playground/LEGO Online/Validate Contracts")]
+        [MenuItem("AR_VisionActionAI/Online Camera/Validate Contracts")]
         public static void Validate()
         {
             var input = new Color32[6]; for (int i = 0; i < 6; i++) input[i] = new Color32((byte)i, 0, 0, 255);
@@ -112,7 +112,7 @@ namespace ARStarter.Playground.Editor
             Require(!LegoOnlineClient.Bound(r,"live","protocol",4,"other",640,360), "Wrong image"); checks++;
             r.completionAllowed = true; Require(!LegoOnlineClient.Bound(r,"live","protocol",4,"hash",640,360), "Completion authority"); checks++;
             r.completionAllowed = false; r.ttlSeconds = double.NaN; Require(!LegoOnlineClient.Bound(r,"live","protocol",4,"hash",640,360), "Nonfinite TTL"); checks++;
-            Debug.Log("LEGO ONLINE VALIDATION: " + checks + " checks passed.");
+            Debug.Log("AR_VisionActionAI ONLINE VALIDATION: " + checks + " checks passed.");
         }
         private static void Require(bool condition, string message) { if (!condition) throw new InvalidOperationException(message); }
     }

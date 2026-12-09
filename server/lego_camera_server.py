@@ -28,7 +28,7 @@ def create_app(protocols=None, segment=None, enable_speech=False):
         async with httpx.AsyncClient(timeout=15, trust_env=False) as client:
             app.state.sam_client = client
             yield
-    app = FastAPI(title='Unity LEGO camera guidance', lifespan=lifespan)
+    app = FastAPI(title='AR_VisionActionAI Camera Guidance', lifespan=lifespan)
     lock = asyncio.Lock()
     async def remote(payload):
         response = await app.state.sam_client.post(sam_url + '/segment', json=payload)

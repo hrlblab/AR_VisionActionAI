@@ -22,8 +22,8 @@ try {
     $workers += Start-Process -WindowStyle Hidden -PassThru -FilePath (Join-Path $PSScriptRoot '.venv/Scripts/python.exe') `
         -ArgumentList @('-m','uvicorn','lego_camera_server:production_app','--factory','--host','127.0.0.1','--port','8013') -WorkingDirectory $PSScriptRoot `
         -RedirectStandardOutput (Join-Path $logs 'api.stdout.log') -RedirectStandardError (Join-Path $logs 'api.stderr.log')
-    Write-Output "Unity camera services starting. Logs: $logs"
-    Write-Output 'Unity: AR Playground > LEGO Online > Open Camera Scene. Press Play, then Start guidance.'
+    Write-Output "AR_VisionActionAI camera services starting. Logs: $logs"
+    Write-Output 'Unity: AR_VisionActionAI > Online Camera > Open Camera Scene. Press Play, then Start guidance.'
     Write-Output 'Ctrl+C stops only the two services launched here. Webcam images are not saved unless a one-frame diagnostic capture is explicitly armed.'
     while ($true) {
         if (Test-Path -LiteralPath (Join-Path $logs 'stop')) { break }

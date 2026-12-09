@@ -148,7 +148,7 @@ namespace ARStarter.Playground.Client
         }
         private IEnumerator LoadCatalog(int version)
         {
-            Say("Connecting to LEGO backend...");
+            Say("Connecting to AR_VisionActionAI backend...");
             using var request = UnityWebRequest.Get(ServerUrl.TrimEnd('/') + "/protocols");
             activeRequest = request; request.timeout = 10;
             yield return request.SendWebRequest(); activeRequest = null;
@@ -194,7 +194,7 @@ namespace ARStarter.Playground.Client
             string endpoint = ServerUrl.TrimEnd('/') + "/p/" + UnityWebRequest.EscapeURL(protocol.key);
             using (var request = JsonRequest(endpoint + "/sessions", "{}"))
             {
-                activeRequest = request; Say("Starting online LEGO session...");
+                activeRequest = request; Say("Starting AR_VisionActionAI session...");
                 yield return request.SendWebRequest(); activeRequest = null;
                 if (version != epoch) yield break;
                 if (request.result != UnityWebRequest.Result.Success) { Say("Session failed: " + request.error); yield break; }
@@ -498,19 +498,19 @@ namespace ARStarter.Playground.Client
         {
             if (Camera.main == null)
             {
-                var camera = new GameObject("LEGO UI Camera", typeof(Camera));
+                var camera = new GameObject("AR_VisionActionAI UI Camera", typeof(Camera));
                 camera.transform.SetParent(transform); camera.tag = "MainCamera";
                 camera.GetComponent<Camera>().clearFlags = CameraClearFlags.SolidColor;
                 camera.GetComponent<Camera>().backgroundColor = Color.black;
             }
             font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
-            var root = new GameObject("LEGO Camera Canvas", typeof(Canvas), typeof(CanvasScaler), typeof(GraphicRaycaster));
+            var root = new GameObject("AR_VisionActionAI Camera Canvas", typeof(Canvas), typeof(CanvasScaler), typeof(GraphicRaycaster));
             root.transform.SetParent(transform, false); canvas = root.GetComponent<Canvas>(); canvas.renderMode = RenderMode.ScreenSpaceOverlay;
             var scaler = root.GetComponent<CanvasScaler>(); scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
             scaler.referenceResolution = new Vector2(1280, 800); scaler.matchWidthOrHeight = .5f;
-            if (FindAnyObjectByType<EventSystem>() == null) new GameObject("LEGO Input", typeof(EventSystem), typeof(InputSystemUIInputModule)).transform.SetParent(transform);
+            if (FindAnyObjectByType<EventSystem>() == null) new GameObject("AR_VisionActionAI Input", typeof(EventSystem), typeof(InputSystemUIInputModule)).transform.SetParent(transform);
             var bg = Rect("Background", root.transform); Stretch(bg); bg.gameObject.AddComponent<Image>().color = new Color(.025f, .045f, .06f);
-            TextAt("LEGO / ONLINE CAMERA", 24, 18, 780, 42, 28);
+            TextAt("AR_VisionActionAI / ONLINE CAMERA", 24, 18, 780, 42, 28);
             ButtonAt("Assembly",980,18,130,()=>SelectMode("assemble"));
             ButtonAt("Removal",1118,18,130,()=>SelectMode("remove"));
             sourceLabel = TextAt("Starting camera...", 24, 62, 1200, 30, 15);

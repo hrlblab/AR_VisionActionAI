@@ -1,6 +1,6 @@
-# LEGO Camera Guidance
+# AR_VisionActionAI
 
-A standalone Unity webcam frontend and local Python backend for step-by-step LEGO
+AR_VisionActionAI is a standalone Unity webcam frontend and local Python backend for step-by-step LEGO
 assembly and removal guidance. This is a research prototype snapshot, not a claim
 of reliable physical assembly verification or production-ready AR registration.
 
@@ -128,7 +128,7 @@ libraries. Speech is optional; buttons and typed commands work without it.
    can take time; `loading` or HTTP 503 is not an active guidance session.
 3. Add this repository root as a project in Unity Hub, using Unity 6000.4.6f1.
 4. Open `Assets/ARPlayground/Scenes/LegoOnlineCamera.unity`, or choose
-   **AR Playground > LEGO Online > Open Camera Scene**. Press Play.
+   **AR_VisionActionAI > Online Camera > Open Camera Scene**. Press Play.
 5. Press **Connect**, choose **Assembly** or **Removal**, and press
    **Start guidance**. Allow camera access and select the correct webcam.
 6. Assembly starts from the separated parts with all pieces visible. Removal
@@ -179,7 +179,7 @@ cd server
 
 These tests use synthetic observations, mocked segmentation/API responses and
 bundled protocol resources; they do not need SAM weights or a webcam. In Unity,
-**AR Playground > LEGO Online > Validate Contracts** checks camera transforms and
+**AR_VisionActionAI > Online Camera > Validate Contracts** checks camera transforms and
 response binding. **Test Live Camera Chain** starts a bounded metadata check and
 leaves guidance running under user control afterward.
 
