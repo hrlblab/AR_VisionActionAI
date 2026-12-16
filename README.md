@@ -10,9 +10,9 @@ of reliable physical assembly verification or production-ready AR registration.
 
 https://github.com/user-attachments/assets/c5f4483c-4e08-4341-b620-eadd62985e10
 
-**Animated preview: Unity webcam interaction**
+**Animated preview: Unity webcam interaction (14-second GIF)**
 
-[![AR_VisionActionAI webcam demo with detection overlays and protocol status](media/demo-preview.gif)](https://github.com/user-attachments/assets/c5f4483c-4e08-4341-b620-eadd62985e10)
+![AR_VisionActionAI webcam demo with detection overlays and protocol status](media/demo-preview.gif)
 
 [Compact MP4, 8.1 MB](media/AR_VisionActionAI-demo.mp4) | [Original MP4, 61.5 MB](media/ARProject.mp4) | [View the GIF](media/demo-preview.gif)
 
