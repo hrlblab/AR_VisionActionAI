@@ -8,6 +8,7 @@
 *.asset text eol=lf
 *.meta text eol=lf
 *.mp4 binary
+*.gif binary
 *.jpg binary
 *.png binary
 *.npz binary

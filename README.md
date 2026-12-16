@@ -4,7 +4,62 @@ AR_VisionActionAI is a standalone Unity webcam frontend and local Python backend
 assembly and removal guidance. This is a research prototype snapshot, not a claim
 of reliable physical assembly verification or production-ready AR registration.
 
-[Watch the supplied demo video](media/ARProject.mp4)
+## Demo
+
+**Full demonstration video (3 min 27 sec)**
+
+https://github.com/user-attachments/assets/c5f4483c-4e08-4341-b620-eadd62985e10
+
+**Animated preview: Unity webcam interaction**
+
+[![AR_VisionActionAI webcam demo with detection overlays and protocol status](media/demo-preview.gif)](https://github.com/user-attachments/assets/c5f4483c-4e08-4341-b620-eadd62985e10)
+
+[Compact MP4, 8.1 MB](media/AR_VisionActionAI-demo.mp4) | [Original MP4, 61.5 MB](media/ARProject.mp4) | [View the GIF](media/demo-preview.gif)
+
+The compact MP4 preserves the full recording and audio at 800 x 600, 15 fps.
+Use the original video for the clearest interface text.
+
+The looping preview is a silent, 14-second excerpt from **01:12-01:26** of the
+supplied video, cropped to the Unity Game view at the original playback speed.
+It shows observed detections and protocol-status updates, including withheld
+guidance; detection outlines alone are not verified placement indicators.
+The recording predates the AR_VisionActionAI display-name update.
+
+The standalone GitHub attachment URL above renders as an inline video player
+on GitHub. If another Markdown viewer shows only a link, click it or use the
+local MP4 links above. The GIF remains a portable animated preview. The video
+was uploaded as a GitHub attachment; updating this local README does not commit
+or push any repository changes.
+
+## Screenshots
+
+These are cropped frames from the supplied recording, not generated mockups.
+The original overlays, uncertainty messages and older interface branding are
+preserved. Click an image to inspect it at full size.
+
+### Camera Perception
+
+[![Unity webcam view with SAM object outlines and the current protocol](media/demo-detection.jpg)](media/demo-detection.jpg)
+
+**01:12.** The camera view, SAM instance outlines and protocol panel are visible
+together. Cyan outlines are detection diagnostics; this frame explicitly reports
+no admitted task target.
+
+### Assembly Protocol
+
+[![Assembly mode with the current structure and a three-step protocol](media/demo-assembly.jpg)](media/demo-assembly.jpg)
+
+**01:48.** Assembly mode shows the observed structure next to the step list.
+The receiving-plane check is unresolved in this frame, so installation guidance
+is withheld rather than drawing an unsupported destination.
+
+### Reverse Removal Protocol
+
+[![Removal mode with the reversed step list and visibility feedback](media/demo-interaction.jpg)](media/demo-interaction.jpg)
+
+**02:30.** Removal mode displays the reversed protocol and asks for a clearer
+view of the task pieces. The screenshot illustrates the interface and visibility
+feedback, not verified completion or a successful removal highlight.
 
 ## Included
 
@@ -18,6 +73,8 @@ of reliable physical assembly verification or production-ready AR registration.
 - Focused backend regression tests and Unity contract validation.
 - `media/ARProject.mp4`, copied from the user-provided presentation video. The
   video is documentation only; the online service does not read it as input.
+- A compact full-length MP4, GIF preview, poster and three screenshots derived
+  from that video for the README.
 
 Historical experiment galleries, generated replay videos, integration/export
 scripts, diagnostic captures, logs, model checkpoints, local environments, and
@@ -45,9 +102,30 @@ server/
   tests/                         Portable regression tests
   run_lego_camera.ps1             Starts and owns both local worker processes
 media/ARProject.mp4               Supplied demonstration video
+media/AR_VisionActionAI-demo.mp4   Compact full-length video with audio
+media/demo-preview.gif            14-second looping webcam excerpt
+media/demo-poster.jpg             Video poster frame
+media/demo-*.jpg                  Recorded interface screenshots
 ```
 
 ## Runtime Flow
+
+```mermaid
+flowchart TD
+    Camera[Unity webcam] --> Frame[JPEG + frame ID + image hash]
+    Frame --> API[FastAPI session]
+    API --> SAM[SAM 3 instance masks]
+    SAM --> Geometry[Role matching + visual stage + receiving plane]
+    Recipe[Reviewed recipe + references + rotation plan] --> Geometry
+    Geometry --> Gate[Rotation checks + repeated-observation gate]
+    Gate -->|Admitted| Cue[Removal highlight or installation footprint]
+    Gate -->|Uncertain or occluded| Hold[Withhold cue + visibility feedback]
+    Cue --> Binding[Validate session + protocol + image hash + TTL]
+    Binding -->|Fresh and bound| UI[Unity indicator on the analyzed frame]
+    Binding -->|Expired or mismatched| Hold
+```
+
+Plain-text flow for viewers without Mermaid support:
 
 ```text
 Unity webcam -> oriented JPEG + frame ID + image hash
