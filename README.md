@@ -1,6 +1,6 @@
-# AR_VisionActionAI
+# VisionLanguageProtocol
 
-AR_VisionActionAI is a standalone Unity webcam frontend and local Python backend for step-by-step LEGO
+VisionLanguageProtocol is a standalone Unity webcam frontend and local Python backend for step-by-step LEGO
 assembly and removal guidance. This is a research prototype snapshot, not a claim
 of reliable physical assembly verification or production-ready AR registration.
 
@@ -12,9 +12,9 @@ https://github.com/user-attachments/assets/c5f4483c-4e08-4341-b620-eadd62985e10
 
 **Animated preview: Unity webcam interaction (14-second GIF)**
 
-![AR_VisionActionAI webcam demo with detection overlays and protocol status](media/demo-preview.gif)
+![VisionLanguageProtocol webcam demo with detection overlays and protocol status](media/demo-preview.gif)
 
-[Compact MP4, 8.1 MB](media/AR_VisionActionAI-demo.mp4) | [Original MP4, 61.5 MB](media/ARProject.mp4) | [View the GIF](media/demo-preview.gif)
+[Compact MP4, 8.1 MB](media/VisionLanguageProtocol-demo.mp4) | [Original MP4, 61.5 MB](media/ARProject.mp4) | [View the GIF](media/demo-preview.gif)
 
 The compact MP4 preserves the full recording and audio at 800 x 600, 15 fps.
 Use the original video for the clearest interface text.
@@ -23,7 +23,7 @@ The looping preview is a silent, 14-second excerpt from **01:12-01:26** of the
 supplied video, cropped to the Unity Game view at the original playback speed.
 It shows observed detections and protocol-status updates, including withheld
 guidance; detection outlines alone are not verified placement indicators.
-The recording predates the AR_VisionActionAI display-name update.
+The recording predates the VisionLanguageProtocol display-name update.
 
 The standalone GitHub attachment URL above renders as an inline video player
 on GitHub. If another Markdown viewer shows only a link, click it or use the
@@ -102,7 +102,7 @@ server/
   tests/                         Portable regression tests
   run_lego_camera.ps1             Starts and owns both local worker processes
 media/ARProject.mp4               Supplied demonstration video
-media/AR_VisionActionAI-demo.mp4   Compact full-length video with audio
+media/VisionLanguageProtocol-demo.mp4  Compact full-length video with audio
 media/demo-preview.gif            14-second looping webcam excerpt
 media/demo-poster.jpg             Video poster frame
 media/demo-*.jpg                  Recorded interface screenshots
@@ -206,7 +206,7 @@ libraries. Speech is optional; buttons and typed commands work without it.
    can take time; `loading` or HTTP 503 is not an active guidance session.
 3. Add this repository root as a project in Unity Hub, using Unity 6000.4.6f1.
 4. Open `Assets/ARPlayground/Scenes/LegoOnlineCamera.unity`, or choose
-   **AR_VisionActionAI > Online Camera > Open Camera Scene**. Press Play.
+   **VisionLanguageProtocol > Online Camera > Open Camera Scene**. Press Play.
 5. Press **Connect**, choose **Assembly** or **Removal**, and press
    **Start guidance**. Allow camera access and select the correct webcam.
 6. Assembly starts from the separated parts with all pieces visible. Removal
@@ -257,7 +257,7 @@ cd server
 
 These tests use synthetic observations, mocked segmentation/API responses and
 bundled protocol resources; they do not need SAM weights or a webcam. In Unity,
-**AR_VisionActionAI > Online Camera > Validate Contracts** checks camera transforms and
+**VisionLanguageProtocol > Online Camera > Validate Contracts** checks camera transforms and
 response binding. **Test Live Camera Chain** starts a bounded metadata check and
 leaves guidance running under user control afterward.
 
