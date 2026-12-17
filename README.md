@@ -1,6 +1,6 @@
-# AR_VisionActionAI
+# Vision Language Protocol (VLP)
 
-AR_VisionActionAI is a standalone Unity webcam frontend and local Python backend for step-by-step LEGO
+VLP is a standalone Unity webcam frontend and local Python backend for step-by-step LEGO
 assembly and removal guidance. This is a research prototype snapshot, not a claim
 of reliable physical assembly verification or production-ready AR registration.
 
